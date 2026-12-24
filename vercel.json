@@ -88,15 +88,19 @@
   "rewrites": [
     {
       "source": "/blog",
-      "destination": "/api/page?kind=list"
+      "destination": "/api/router?p=page&kind=list"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/api/page?kind=post&slug=:slug"
+      "destination": "/api/router?p=page&kind=post&slug=:slug"
     },
     {
       "source": "/sitemap-blog.xml",
-      "destination": "/api/blog-sitemap"
+      "destination": "/api/router?p=blog-sitemap"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/router?p=:path*"
     },
     {
       "source": "/((?!api/|assets/|images/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|favicon\\.ico|.*\\..*).*)",

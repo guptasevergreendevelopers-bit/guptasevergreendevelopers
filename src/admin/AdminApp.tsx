@@ -81,14 +81,21 @@ function Layout() {
 
   if (admin.mustChangePassword && loc.pathname !== '/admin/profile') return <Navigate to="/admin/profile" replace />;
 
+  const locked = admin.mustChangePassword;
   const nav = (
     <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Admin">
-      {links.map((l) => (
-        <NavLink
-          key={l.to} to={l.to} end={l.end}
-          className={({ isActive }) => `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${isActive ? 'bg-[#31432B] text-white shadow-inner border-l-2 border-[#D5BAA6]' : 'text-[#D5BAA6] hover:bg-white/5 hover:text-white hover:translate-x-0.5 border-l-2 border-transparent'}`}
-        ><l.icon className="w-4 h-4" />{l.label}</NavLink>
-      ))}
+      {links.map((l) =>
+        locked && l.to !== '/admin/profile' ? (
+          <span key={l.to} aria-disabled="true" title="Set a new password first" className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#D5BAA6]/40 cursor-not-allowed border-l-2 border-transparent">
+            <l.icon className="w-4 h-4" />{l.label}
+          </span>
+        ) : (
+          <NavLink
+            key={l.to} to={l.to} end={l.end}
+            className={({ isActive }) => `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${isActive ? 'bg-[#31432B] text-white shadow-inner border-l-2 border-[#D5BAA6]' : 'text-[#D5BAA6] hover:bg-white/5 hover:text-white hover:translate-x-0.5 border-l-2 border-transparent'}`}
+          ><l.icon className="w-4 h-4" />{l.label}</NavLink>
+        ),
+      )}
     </nav>
   );
   const brand = (
@@ -126,7 +133,7 @@ function Layout() {
             <span><b className="block text-neutral-800 text-[13px] leading-tight">{admin.name}</b>{admin.email}</span>
           </span>
           <span className="lg:hidden font-cinzel text-sm font-bold text-[#31432B]">Content Studio</span>
-          <Link to="/admin/posts/new" className="btn-olive-sleek px-4 py-2 text-xs inline-flex items-center gap-1.5"><Plus className="w-3.5 h-3.5" />New post</Link>
+          {!locked && <Link to="/admin/posts/new" className="btn-olive-sleek px-4 py-2 text-xs inline-flex items-center gap-1.5"><Plus className="w-3.5 h-3.5" />New post</Link>}
         </header>
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
           <Suspense fallback={<DashSkeleton />}><div key={loc.pathname} className="adm-rise"><Outlet /></div></Suspense>

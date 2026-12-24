@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api, AdminApiError, passwordChecks } from './api';
 import { useAuth } from './AdminApp';
 import { Alert, Field, Panel, PasswordChecklist, PasswordInput, StrengthBar, SubmitButton, inputCls, useTitle, useToast } from './ui';
@@ -14,6 +15,7 @@ export default function Profile() {
   const [pwMsg, setPwMsg] = useState<{ k: 'success' | 'error'; t: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
+  const nav = useNavigate();
 
   const saveName = async (e: FormEvent) => {
     e.preventDefault(); setNameMsg(null);
@@ -26,9 +28,11 @@ export default function Profile() {
     if (!passwordChecks(next).every((c) => c.ok)) return setPwMsg({ k: 'error', t: 'New password does not meet all the requirements.' });
     setBusy(true);
     try {
+      const wasLocked = admin.mustChangePassword;
       setAdmin((await api.changePassword(cur, next)).admin);
       setCur(''); setNext(''); setAgain('');
       setPwMsg(null); toast('success', 'Password changed. Other devices were signed out.');
+      if (wasLocked) nav('/admin');
     } catch (er) { setPwMsg({ k: 'error', t: er instanceof AdminApiError ? er.message : 'Could not change password.' }); }
     finally { setBusy(false); }
   };
@@ -36,7 +40,7 @@ export default function Profile() {
   return (
     <div className="space-y-6 max-w-2xl">
       <h1 className="font-cinzel text-2xl font-bold text-[#1C1917]">Profile & password</h1>
-      {admin.mustChangePassword && <Alert kind="info">For your security, please set a new password before using the admin panel.</Alert>}
+      {admin.mustChangePassword && <Alert kind="info"><b>One last step:</b> set a new password below. The other pages (Dashboard, Blog posts, Visitors) unlock right after, and you will be taken to the dashboard.</Alert>}
       <Panel title="Your details">
         <form onSubmit={saveName} className="space-y-4">
           {nameMsg && <Alert kind={nameMsg.k}>{nameMsg.t}</Alert>}

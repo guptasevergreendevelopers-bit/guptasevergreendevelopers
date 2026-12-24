@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { submitLead, checkLead, LeadError, type FieldErrors } from '../lib/leads';
 import { 
   Phone, 
   Mail, 
@@ -11,6 +12,15 @@ import {
   ArrowRight,
   ExternalLink
 } from 'lucide-react';
+
+const PROJECT_LABELS: Record<string, string> = {
+  'turnkey-villa': 'Turnkey Luxury Villa Construction',
+  'residential-house': 'Residential Home Construction',
+  'commercial-plaza': 'Commercial Plaza / Retail Showroom',
+  'rcc-structural': 'RCC Structural Foundation & Casting',
+  'interior-kitchen': 'Luxury Interior & Modular Kitchen',
+  'renovation': 'Renovation & Structural Floor Addition',
+};
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -25,14 +35,46 @@ export default function Contact() {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+    const projectLabel =
+      PROJECT_LABELS[formData.projectType] ?? formData.projectType;
+    const lead = {
+      source: 'contact_form' as const,
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email || undefined,
+      location: formData.location,
+      projectType: projectLabel,
+      areaSqft: formData.plotArea || undefined,
+      message: formData.message || undefined,
+      consent,
+      website,
+    };
+    const found = checkLead(lead);
+    setErrors(found);
+    setFormError('');
+    if (Object.keys(found).length > 0) return;
+
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      await submitLead(lead);
       setSubmitted(true);
-    }, 900);
+    } catch (err) {
+      if (err instanceof LeadError && err.field && err.field !== 'form') {
+        setErrors({ [err.field]: err.message });
+      } else {
+        setFormError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   const whatsappUrl = `https://wa.me/919548393798?text=${encodeURIComponent(
@@ -244,7 +286,7 @@ export default function Contact() {
                   Consultation Request Received!
                 </h3>
                 <p className="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formData.name}</strong>. Our designated partner will review your requirements for <strong>{formData.location}</strong> and call you at <strong>{formData.phone}</strong> within 2 hours.
+                  Thank you, <strong>{formData.name}</strong>. Our designated partner will review your requirements for <strong>{formData.location}</strong> and contact you at <strong>{formData.phone}</strong> shortly.
                 </p>
                 <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
                   <a
@@ -276,7 +318,7 @@ export default function Contact() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5 relative">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#5C3D2B]">
                     Free Architectural & Civil Consultation
@@ -291,54 +333,57 @@ export default function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                    <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                       Full Name *
                     </label>
                     <input
                       type="text"
                       required
-                      value={formData.name}
+                      id="contact-name" value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Vikramaditya Sharma"
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] placeholder-neutral-400 focus:outline-none transition-all"
                     />
+                    {errors.name && <p role="alert" className="text-[11px] text-red-700 mt-1">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                    <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                       Phone Number (WhatsApp) *
                     </label>
                     <input
                       type="tel"
                       required
-                      value={formData.phone}
+                      id="contact-phone" value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="e.g. +91 98765 43210"
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] placeholder-neutral-400 focus:outline-none transition-all"
                     />
+                    {errors.phone && <p role="alert" className="text-[11px] text-red-700 mt-1">{errors.phone}</p>}
                   </div>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                    <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                       Email Address
                     </label>
                     <input
                       type="email"
-                      value={formData.email}
+                      id="contact-email" value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. name@domain.com"
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] placeholder-neutral-400 focus:outline-none transition-all"
                     />
+                    {errors.email && <p role="alert" className="text-[11px] text-red-700 mt-1">{errors.email}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                    <label htmlFor="contact-projectType" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                       Project Nature *
                     </label>
                     <select
-                      value={formData.projectType}
+                      id="contact-projectType" value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] focus:outline-none transition-all"
                     >
@@ -354,26 +399,27 @@ export default function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                    <label htmlFor="contact-location" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                       Location / Region *
                     </label>
                     <input
                       type="text"
                       required
-                      value={formData.location}
+                      id="contact-location" value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                       placeholder="e.g. Rajpur Road / Mussoorie / Sahastradhara"
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] placeholder-neutral-400 focus:outline-none transition-all"
                     />
+                    {errors.location && <p role="alert" className="text-[11px] text-red-700 mt-1">{errors.location}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                    <label htmlFor="contact-plotArea" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                       Approx. Built-Up Area (Sq.Ft)
                     </label>
                     <input
                       type="text"
-                      value={formData.plotArea}
+                      id="contact-plotArea" value={formData.plotArea}
                       onChange={(e) => setFormData({ ...formData, plotArea: e.target.value })}
                       placeholder="e.g. 2,400 sq.ft or 300 sq.yards plot"
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] placeholder-neutral-400 focus:outline-none transition-all"
@@ -382,17 +428,40 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
+                  <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-[#31432B] mb-1.5">
                     Project Vision / Special Architectural Requirements
                   </label>
                   <textarea
                     rows={4}
-                    value={formData.message}
+                    id="contact-message" value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell us about your dream project: number of floors, preferred architectural style, expected start month..."
                     className="w-full px-4 py-3 bg-[#FAF8F5] border border-[#D5BAA6] focus:border-[#3D5337] rounded-xl text-sm text-[#1C1917] placeholder-neutral-400 focus:outline-none transition-all resize-none"
                   />
                 </div>
+
+
+                <label className="flex items-start gap-2 text-[11px] text-neutral-600 leading-snug">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-0.5"
+                  />
+                  <span>I agree that Gupta&apos;s Evergreen Developers may contact me by phone, WhatsApp or email about this request. *</span>
+                </label>
+                {errors.consent && <p role="alert" className="text-[11px] text-red-700">{errors.consent}</p>}
+
+                {/* Spam trap: real visitors never see or fill this. */}
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+                </div>
+
+                {formError && (
+                  <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
+                    {formError}
+                  </p>
+                )}
 
                 <button
                   type="submit"
@@ -400,7 +469,7 @@ export default function Contact() {
                   className="btn-olive-sleek w-full py-4 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl"
                 >
                   {loading ? (
-                    <span>Registering Consultation...</span>
+                    <span>Sending...</span>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />

@@ -4,9 +4,10 @@ interface PageSEOProps {
   title: string;
   description: string;
   canonicalPath?: string;
+  image?: string; // path like /images/x.jpeg, JPEG/PNG works best for link previews
 }
 
-export function usePageSEO({ title, description, canonicalPath = '' }: PageSEOProps) {
+export function usePageSEO({ title, description, canonicalPath = '', image }: PageSEOProps) {
   useEffect(() => {
     // Update Title
     document.title = title;
@@ -34,11 +35,17 @@ export function usePageSEO({ title, description, canonicalPath = '' }: PageSEOPr
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', fullUrl);
 
+    if (image) {
+      const abs = image.startsWith('http') ? image : `https://guptasevergreendevelopers.com${image}`;
+      document.querySelector('meta[property="og:image"]')?.setAttribute('content', abs);
+      document.querySelector('meta[name="twitter:image"], meta[property="twitter:image"]')?.setAttribute('content', abs);
+    }
+
     // Update Twitter
     const twitterTitle = document.querySelector('meta[property="twitter:title"]');
     if (twitterTitle) twitterTitle.setAttribute('content', title);
 
     const twitterDesc = document.querySelector('meta[property="twitter:description"]');
     if (twitterDesc) twitterDesc.setAttribute('content', description);
-  }, [title, description, canonicalPath]);
+  }, [title, description, canonicalPath, image]);
 }

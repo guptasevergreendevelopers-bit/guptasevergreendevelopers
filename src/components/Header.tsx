@@ -38,6 +38,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
     { name: 'Packages', path: '/packages' },
     { name: 'Projects', path: '/projects' },
     { name: 'Guides', path: '/articles' },
+    { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -91,13 +92,13 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             aria-label="Gupta's Evergreen Developers LLP Home"
           >
             {/* Authentic Google Drive Logo Emblem Container */}
-            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-[#23301E] border border-[#537048]/60 p-1 flex items-center justify-center shadow-md group-hover:border-[#A87B5C] transition-all flex-shrink-0">
+            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-white border border-[#D5BAA6] p-0.5 flex items-center justify-center shadow-md group-hover:border-[#A87B5C] transition-all flex-shrink-0">
               <img
-                src="/images/drive_logo_gold.webp"
-                alt="Gupta's Evergreen Developers Official Logo"
-                className="w-full h-full object-contain filter drop-shadow"
-                width="44"
-                height="44"
+                src="/images/ged_logo_mark.webp"
+                alt="Gupta's Evergreen Developers LLP logo"
+                className="w-full h-full object-contain rounded-lg"
+                width="256"
+                height="256"
               />
             </div>
 

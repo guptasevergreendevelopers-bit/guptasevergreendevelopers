@@ -332,7 +332,7 @@ for (const art of articles) {
       name: "Gupta's Evergreen Developers LLP",
       logo: {
         '@type': 'ImageObject',
-        url: 'https://guptasevergreendevelopers.com/images/drive_logo_full.png'
+        url: 'https://guptasevergreendevelopers.com/images/ged_logo_schema.png'
       }
     },
     datePublished: '2026-09-25',
@@ -411,7 +411,7 @@ for (const proj of projects) {
       url: 'https://guptasevergreendevelopers.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://guptasevergreendevelopers.com/images/drive_logo_full.png'
+        url: 'https://guptasevergreendevelopers.com/images/ged_logo_schema.png'
       }
     },
     mainEntity: {

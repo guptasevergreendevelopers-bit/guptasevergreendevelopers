@@ -172,9 +172,14 @@ export default function AboutPage({ onOpenConsultation }: AboutPageProps) {
             {/* Vansh Gupta */}
             <div className="card-olive-brown p-8 relative flex flex-col justify-between bg-white border-[#D5BAA6]">
               <div className="space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-[#5C3D2B] text-white flex items-center justify-center font-cinzel text-2xl font-bold shadow-md">
-                  <span className="text-[#E6ECE2]">VG</span>
-                </div>
+                <img
+                  src="/images/vansh_gupta.webp"
+                  alt="Vansh Gupta, Designated Partner and Operations Director"
+                  width="480"
+                  height="480"
+                  loading="lazy"
+                  className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-[#D5BAA6] shadow-md"
+                />
                 <div>
                   <span className="text-xs uppercase tracking-widest text-[#5C3D2B] font-bold">
                     Designated Partner & Operations Director

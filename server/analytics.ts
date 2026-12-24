@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { Db, DimType, StatsResult } from './db/types';
-import { ApiError, str } from './http';
+import type { Db, DimType, StatsResult } from './db/types.js';
+import { ApiError, str } from './http.js';
 
 export const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|preview|monitor|uptime|curl|wget|python|axios|node-fetch|go-http|java\//i;
 

@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import type { Admin, Db } from './db/types';
-import { ApiError } from './http';
+import type { Admin, Db } from './db/types.js';
+import { ApiError } from './http.js';
 
 export type AuthEnv = {
   ADMIN_EMAIL?: string;

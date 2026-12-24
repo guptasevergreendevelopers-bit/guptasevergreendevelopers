@@ -2,7 +2,7 @@
 //   - on Vercel (api/lead.ts), and
 //   - in `npm run dev` (vite.config.ts), and
 //   - in tests.
-import { LIMITS, clean, isValidEmail, normalizePhone } from '../src/lib/validation';
+import { LIMITS, clean, isValidEmail, normalizePhone } from '../src/lib/validation.js';
 
 export type LeadEnv = {
   RESEND_API_KEY?: string;

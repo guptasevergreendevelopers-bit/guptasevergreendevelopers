@@ -1,4 +1,4 @@
-import type { Post } from '../../src/lib/blogUtils';
+import type { Post } from '../../src/lib/blogUtils.js';
 
 export type Admin = {
   _id: 'admin';

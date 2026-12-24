@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { ApiError } from './http';
-import type { Db } from './db/types';
+import { ApiError } from './http.js';
+import type { Db } from './db/types.js';
 
 const MAX_BYTES = 3.2 * 1024 * 1024;
 

@@ -9,10 +9,10 @@ import {
   stripHtml,
   type Post,
   type PostInput,
-} from '../src/lib/blogUtils';
-import type { Db } from './db/types';
-import { ApiError } from './http';
-import { cleanPostHtml, unescapePastedHtml } from './sanitize';
+} from '../src/lib/blogUtils.js';
+import type { Db } from './db/types.js';
+import { ApiError } from './http.js';
+import { cleanPostHtml, unescapePastedHtml } from './sanitize.js';
 
 const clean = (v: unknown, max: number) =>
   (typeof v === 'string' ? v : '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);

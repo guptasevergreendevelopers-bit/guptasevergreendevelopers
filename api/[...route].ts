@@ -1,7 +1,7 @@
 // One Vercel Function for the whole blog + admin API (keeps us far below the 12 function limit).
 // Routes: /api/blog, /api/blog/:slug, /api/track, /api/page, /api/blog-sitemap, /api/admin/*
 // (/api/lead keeps its own file.)
-import { handleApi, type Env } from '../server/router';
+import { handleApi, type Env } from '../server/router.js';
 
 type Req = {
   method?: string;

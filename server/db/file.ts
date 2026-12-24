@@ -1,8 +1,8 @@
 // JSON-file database for local development and tests. NOT used in production.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Post } from '../../src/lib/blogUtils';
-import type { Admin, Attempts, Db, DimType, ListQuery, PostCounts, StatsResult, VisitInput, StoredImage } from './types';
+import type { Post } from '../../src/lib/blogUtils.js';
+import type { Admin, Attempts, Db, DimType, ListQuery, PostCounts, StatsResult, VisitInput, StoredImage } from './types.js';
 
 type Data = {
   admin: Admin | null;

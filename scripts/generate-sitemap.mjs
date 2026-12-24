@@ -43,12 +43,12 @@ function urlFor(routePath) {
 
 // 14 Core Indexable Application Pages
 const corePages = [
-  { route: '/', sources: ['src/pages/HomePage.tsx'], img: '/images/drive_logo_gold.png', imgTitle: "Gupta's Evergreen Developers LLP Official Emblem" },
+  { route: '/', sources: ['src/pages/HomePage.tsx'], img: '/images/ged_logo_full.png', imgTitle: "Gupta's Evergreen Developers LLP Official Emblem" },
   { route: '/about', sources: ['src/pages/AboutPage.tsx'], img: '/images/image_04.jpeg', imgTitle: "Gupta's Evergreen Developers Corporate Headquarters" },
   { route: '/services', sources: ['src/pages/ServicesPage.tsx'], img: '/images/image_08.jpeg', imgTitle: 'Civil Construction & Architectural Engineering Dehradun' },
   { route: '/packages', sources: ['src/pages/PackagesPage.tsx', 'src/components/CostCalculator.tsx'], img: '/images/image_07.jpeg', imgTitle: 'House Construction Packages & Cost Calculator Dehradun' },
   { route: '/projects', sources: ['src/pages/ProjectsPage.tsx', 'src/data/projects.ts'], img: '/images/image_10.jpeg', imgTitle: 'Completed Landmark Construction Projects in Dehradun' },
-  { route: '/contact', sources: ['src/pages/ContactPage.tsx'], img: '/images/drive_logo_full.png', imgTitle: '105 Rajpur Road Operating Executive Office' },
+  { route: '/contact', sources: ['src/pages/ContactPage.tsx'], img: '/images/ged_logo_full.png', imgTitle: '105 Rajpur Road Operating Executive Office' },
   { route: '/articles', sources: ['src/pages/ArticlesPage.tsx', 'src/data/articles.ts'], img: '/images/image_07.jpeg', imgTitle: 'Construction & Architectural Knowledge Guides' },
   { route: '/home-construction-dehradun', sources: ['src/pages/HomeConstructionPage.tsx'], img: '/images/image_03.jpeg', imgTitle: 'Residential Home Construction in Dehradun' },
   { route: '/turnkey-construction-dehradun', sources: ['src/pages/TurnkeyConstructionPage.tsx'], img: '/images/image_07.jpeg', imgTitle: 'Turnkey Design-Build Construction in Dehradun' },

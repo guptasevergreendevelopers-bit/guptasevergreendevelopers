@@ -39,6 +39,7 @@ export default function ProjectDetailPage({ onOpenConsultation }: ProjectDetailP
     title: project.seoTitle,
     description: project.metaDescription,
     canonicalPath: `/projects/${project.slug}`,
+    image: project.images[0]?.url,
   });
 
   const whatsappUrl = `https://wa.me/919548393798?text=${encodeURIComponent(
@@ -80,7 +81,7 @@ export default function ProjectDetailPage({ onOpenConsultation }: ProjectDetailP
       url: 'https://guptasevergreendevelopers.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://guptasevergreendevelopers.com/images/drive_logo_full.png',
+        url: 'https://guptasevergreendevelopers.com/images/ged_logo_schema.png',
       },
     },
     mainEntity: {

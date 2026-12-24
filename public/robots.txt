@@ -3,9 +3,13 @@
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Allow: /api/img/
 
 # Canonical XML Sitemap
 Sitemap: https://guptasevergreendevelopers.com/sitemap.xml
+Sitemap: https://guptasevergreendevelopers.com/sitemap-blog.xml
 
 # LLM Context File (llmstxt.org standard)
 # https://guptasevergreendevelopers.com/llms.txt

@@ -39,6 +39,7 @@ export default function ArticleDetailPage({ onOpenConsultation, explicitSlug, is
     title: article.seoTitle,
     description: article.metaDescription,
     canonicalPath: canonicalPath,
+    image: article.coverImage?.replace('.webp', '.jpeg'),
   });
 
   const whatsappUrl = `https://wa.me/919548393798?text=${encodeURIComponent(
@@ -71,7 +72,7 @@ export default function ArticleDetailPage({ onOpenConsultation, explicitSlug, is
       name: "Gupta's Evergreen Developers LLP",
       logo: {
         '@type': 'ImageObject',
-        url: 'https://guptasevergreendevelopers.com/images/drive_logo_full.png',
+        url: 'https://guptasevergreendevelopers.com/images/ged_logo_schema.png',
       },
     },
     datePublished: '2026-09-25',

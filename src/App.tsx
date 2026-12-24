@@ -1,10 +1,12 @@
-import { useState, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useState, useEffect, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import CookieBanner from './components/CookieBanner';
 
 import HomePage from './pages/HomePage';
+import { trackView } from './lib/track';
 
 // Interaction-only chrome: kept out of the initial bundle so it never gates LCP
 const MobileActionDock = lazy(() => import('./components/MobileActionDock'));
@@ -19,6 +21,9 @@ const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const ArticlesPage = lazy(() => import('./pages/ArticlesPage'));
 const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 const HomeConstructionPage = lazy(() => import('./pages/HomeConstructionPage'));
 const TurnkeyConstructionPage = lazy(() => import('./pages/TurnkeyConstructionPage'));
 const BuildersDevelopersPage = lazy(() => import('./pages/BuildersDevelopersPage'));
@@ -29,7 +34,10 @@ const HomeRenovationPage = lazy(() => import('./pages/HomeRenovationPage'));
 
 import { Phone, MessageSquare } from 'lucide-react';
 
-export default function App() {
+function Site() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
+  useEffect(() => { trackView(pathname); }, [pathname]);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalPrefill, setModalPrefill] = useState<{
     pkgTitle?: string;
@@ -60,8 +68,16 @@ export default function App() {
     setModalOpen(true);
   };
 
+  if (isAdmin) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#F3EFE8]" />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <div className="premium-site min-h-screen bg-[#FAF8F5] text-neutral-900 flex flex-col font-sans selection:bg-[#3D5337] selection:text-white pb-14 lg:pb-0">
         
@@ -119,6 +135,9 @@ export default function App() {
                 element={<ArticleDetailPage onOpenConsultation={handleOpenConsultation} />} 
               />
 
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage onOpenConsultation={handleOpenConsultation} />} />
+
               {/* Dedicated High-Intent Service Landing Pages */}
               <Route path="/home-construction-dehradun" element={<HomeConstructionPage onOpenConsultation={handleOpenConsultation} />} />
               <Route path="/turnkey-construction-dehradun" element={<TurnkeyConstructionPage onOpenConsultation={handleOpenConsultation} />} />
@@ -149,6 +168,7 @@ export default function App() {
 
         {/* Deep Forest Olive & Walnut Corporate Footer */}
         <Footer />
+        <CookieBanner />
 
         {/* Desktop Floating Action Buttons in Olive & Brown */}
         <div className="hidden lg:flex fixed bottom-6 right-6 z-40 flex-col gap-3">
@@ -190,6 +210,14 @@ export default function App() {
         )}
 
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Site />
     </BrowserRouter>
   );
 }

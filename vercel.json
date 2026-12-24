@@ -29,27 +29,83 @@
       "destination": "/:path+",
       "statusCode": 301
     },
-    { "source": "/house-construction-cost-dehradun-2026", "destination": "/construction-cost-dehradun", "statusCode": 301 },
-    { "source": "/best-construction-companies-dehradun", "destination": "/builders-developers-dehradun", "statusCode": 301 },
-    { "source": "/house-construction-contractors-dehradun", "destination": "/home-construction-dehradun", "statusCode": 301 },
-    { "source": "/turnkey-house-construction-dehradun", "destination": "/turnkey-construction-dehradun", "statusCode": 301 },
-    { "source": "/villa-construction-mussoorie", "destination": "/villa-construction-dehradun", "statusCode": 301 },
-    { "source": "/construction-cost-calculator-dehradun", "destination": "/construction-cost-dehradun", "statusCode": 301 },
-    { "source": "/mdda-building-approval-guide-dehradun", "destination": "/articles/mdda-building-approval-guide-dehradun", "statusCode": 301 },
-    { "source": "/house-construction-timeline-dehradun", "destination": "/articles/house-construction-timeline-dehradun", "statusCode": 301 },
-    { "source": "/construction-materials-and-specifications", "destination": "/articles/construction-materials-and-specifications", "statusCode": 301 },
-    { "source": "/completed-projects-dehradun", "destination": "/projects", "statusCode": 301 },
-    { "source": "/construction-company-comparison-guide-dehradun", "destination": "/about", "statusCode": 301 }
+    {
+      "source": "/house-construction-cost-dehradun-2026",
+      "destination": "/construction-cost-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/best-construction-companies-dehradun",
+      "destination": "/builders-developers-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/house-construction-contractors-dehradun",
+      "destination": "/home-construction-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/turnkey-house-construction-dehradun",
+      "destination": "/turnkey-construction-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/villa-construction-mussoorie",
+      "destination": "/villa-construction-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/construction-cost-calculator-dehradun",
+      "destination": "/construction-cost-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/mdda-building-approval-guide-dehradun",
+      "destination": "/articles/mdda-building-approval-guide-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/house-construction-timeline-dehradun",
+      "destination": "/articles/house-construction-timeline-dehradun",
+      "statusCode": 301
+    },
+    {
+      "source": "/construction-materials-and-specifications",
+      "destination": "/articles/construction-materials-and-specifications",
+      "statusCode": 301
+    },
+    {
+      "source": "/completed-projects-dehradun",
+      "destination": "/projects",
+      "statusCode": 301
+    },
+    {
+      "source": "/construction-company-comparison-guide-dehradun",
+      "destination": "/about",
+      "statusCode": 301
+    }
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|favicon\\.ico|.*\\..*).*)",
+      "source": "/blog",
+      "destination": "/api/page?kind=list"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/page?kind=post&slug=:slug"
+    },
+    {
+      "source": "/sitemap-blog.xml",
+      "destination": "/api/blog-sitemap"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|favicon\\.ico|.*\\..*).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|blog(?:/|$)|sitemap-blog\\.xml).*)",
       "headers": [
         {
           "key": "Strict-Transport-Security",
@@ -113,6 +169,19 @@
         {
           "key": "X-Robots-Tag",
           "value": "all"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }

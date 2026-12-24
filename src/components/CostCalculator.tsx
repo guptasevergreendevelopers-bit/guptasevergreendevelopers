@@ -201,6 +201,9 @@ export default function CostCalculator({ onOpenConsultation }: CostCalculatorPro
                 <Layers className="w-4 h-4 text-[#5C3D2B]" />
                 3. Number of Levels / Floors
               </label>
+              <p className="text-[11px] text-neutral-500 -mt-1.5 mb-3">
+                The estimate uses your total built-up area (all floors together), so this choice is for your reference and is sent with your enquiry.
+              </p>
 
               <div className="grid grid-cols-4 gap-3">
                 {[

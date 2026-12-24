@@ -24,11 +24,13 @@ export default function Footer() {
           {/* Brand & Corporate Column (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-5">
             <Link to="/" className="flex items-center gap-3.5 group">
-              <div className="w-11 h-11 rounded-xl bg-[#23301E] border border-[#537048]/60 p-1 flex items-center justify-center">
+              <div className="w-11 h-11 rounded-xl bg-white border border-[#D5BAA6] p-0.5 flex items-center justify-center">
                 <img 
-                  src="/images/drive_logo_gold.png" 
-                  alt="Gupta's Evergreen Developers Logo" 
-                  className="w-full h-full object-contain filter drop-shadow"
+                  src="/images/ged_logo_mark.webp" 
+                  alt="Gupta's Evergreen Developers LLP logo" 
+                  className="w-full h-full object-contain rounded-lg"
+                  width="256"
+                  height="256"
                 />
               </div>
               <div>

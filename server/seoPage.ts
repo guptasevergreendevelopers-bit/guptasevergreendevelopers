@@ -1,5 +1,5 @@
-import { BLOG_CATEGORIES, SITE_URL, absoluteUrl, countWords, formatBlogDate, DEFAULT_OG_IMAGE, type Post } from '../src/lib/blogUtils';
-import type { Db } from './db/types';
+import { BLOG_CATEGORIES, SITE_URL, absoluteUrl, countWords, formatBlogDate, DEFAULT_OG_IMAGE, type Post } from '../src/lib/blogUtils.js';
+import type { Db } from './db/types.js';
 
 // ---------- public data ----------
 

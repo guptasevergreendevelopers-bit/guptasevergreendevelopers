@@ -1,18 +1,18 @@
-import { PostInput } from '../src/lib/blogUtils';
-import { assertRange, dashboard, track } from './analytics';
+import { PostInput } from '../src/lib/blogUtils.js';
+import { assertRange, dashboard, track } from './analytics.js';
 import {
   changePassword, clearCookie, finishReset, login, passwordProblem, requireAdmin, sendResetEmail, startReset, updateName,
   type AuthEnv,
-} from './auth';
-import { createPost, updatePost } from './blogService';
-import { getDb, NotConfiguredError, type DbEnv } from './db';
-import type { Db } from './db/types';
-import { ApiError, json, str, type ApiReq, type ApiRes } from './http';
-import { saveImage } from './images';
-import { originAllowed } from './lead';
+} from './auth.js';
+import { createPost, updatePost } from './blogService.js';
+import { getDb, NotConfiguredError, type DbEnv } from './db/index.js';
+import type { Db } from './db/types.js';
+import { ApiError, json, str, type ApiReq, type ApiRes } from './http.js';
+import { saveImage } from './images.js';
+import { originAllowed } from './lead.js';
 import {
   getPublic, getTemplate, listPublic, originFromHost, renderListPage, renderNotFound, renderPostPage, renderSitemap,
-} from './seoPage';
+} from './seoPage.js';
 
 export type Env = DbEnv & AuthEnv & { TRACK_SALT?: string };
 

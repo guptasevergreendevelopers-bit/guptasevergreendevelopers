@@ -1,5 +1,5 @@
 // Vercel Function: POST /api/lead
-import { handleLead } from '../server/lead';
+import { handleLead } from '../server/lead.js';
 
 type Req = {
   method?: string;

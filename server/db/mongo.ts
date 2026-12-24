@@ -1,7 +1,7 @@
 import type { AnyBulkWriteOperation } from 'mongodb';
 import { Binary, MongoClient, type Collection, type Db as MongoDbHandle } from 'mongodb';
-import type { Post } from '../../src/lib/blogUtils';
-import type { Admin, Attempts, Db, DimType, StoredImage, ListQuery, PostCounts, StatsResult, VisitInput } from './types';
+import type { Post } from '../../src/lib/blogUtils.js';
+import type { Admin, Attempts, Db, DimType, StoredImage, ListQuery, PostCounts, StatsResult, VisitInput } from './types.js';
 
 type StatDoc = { _id: string; type: 'day' | DimType; day: string; key?: string; views: number; visitors?: number };
 type VisitorDoc = { _id: string; createdAt: Date };

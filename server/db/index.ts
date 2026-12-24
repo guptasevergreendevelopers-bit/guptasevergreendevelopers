@@ -1,7 +1,7 @@
 import path from 'node:path';
-import type { Db } from './types';
-import { FileDb } from './file';
-import { MongoDb } from './mongo';
+import type { Db } from './types.js';
+import { FileDb } from './file.js';
+import { MongoDb } from './mongo.js';
 
 export type DbEnv = {
   MONGODB_URI?: string;

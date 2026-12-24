@@ -57,7 +57,7 @@ Privacy Policy, asli photos (J1-J3), rating counts, warranty/escrow wording, RER
 # Blog + Admin panel (new)
 
 URLs: public `/blog`, `/blog/<slug>` — admin `/admin` (login at `/admin/login`).
-Everything runs in ONE Vercel function (`api/[...route].ts`) plus the existing `api/lead.ts`, so the Hobby 12-function limit is not a concern.
+Everything runs in ONE Vercel function (`api/router.ts`) plus the existing `api/lead.ts`, so the Hobby 12-function limit is not a concern.
 
 ## Local testing (no accounts needed)
 Without `MONGODB_URI` the app stores data and images in `.data/dev-db.json`.
